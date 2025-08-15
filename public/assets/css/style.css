@@ -1,0 +1,721 @@
+/* Connecting Fonts */
+
+@font-face {
+    font-family: "Montserrat", sans-serif;
+    src: url('../fonts/Montserrat-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Montserrat", sans-serif;
+    src: url('../fonts/Montserrat-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Montserrat", sans-serif;
+    src: url('../fonts/Montserrat-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Montserrat", sans-serif;
+    src: url('../fonts/Montserrat-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Connecting Fonts End */
+
+/* Container */
+
+.std-container  {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 1024px) {
+    .std-container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+@media (min-width: 768px) {
+    .std-container {
+        max-width: 100%;
+    }
+}
+
+@media (min-width: 1024px) {
+    .std-container {
+        max-width: 1000px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .std-container {
+        max-width: 1180px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .std-container {
+        max-width: 1320px;
+    }
+}
+
+/* Container End */
+
+/* Standardization */
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    vertical-align: baseline;
+}
+
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+    display: block;
+}
+
+body {
+    line-height: 1;
+    margin-top: 20px;
+}
+
+ol, ul {
+    list-style: none;
+}
+
+blockquote, q {
+    quotes: none;
+}
+
+blockquote::before, blockquote::after,
+q::before, q::after {
+    content: '';
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body, body p, body a, body input, body select, body textarea {
+    color: #14001E;
+    font-size: 16px;
+    font-family: "Montserrat", sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.33;
+}
+
+body a {
+    text-decoration: none;
+}
+
+h1, .h1,
+h2, .h2,
+h3, .h3,
+h4, .h4,
+h5, .h5,
+h6, .h6 {
+    font-weight: 700;
+    line-height: 1;
+    color: #14001E;
+}
+
+h1 strong, .h1 strong,
+h2 strong, .h2 strong,
+h3 strong, .h3 strong,
+h4 strong, .h4 strong,
+h5 strong, .h5 strong,
+h6 strong, .h6 strong{
+    color: #8B16C5;
+    font-weight: 700;
+}
+
+h4, .h4 {
+    font-size: 24px;
+}
+
+h5, .h5 {
+    font-size: 22px;
+}
+
+h6, .h6 {
+    font-size: 20px;
+}
+
+.std-button {
+    padding: 17px;
+    min-width: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    max-width: fit-content;
+    font-size: 22px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #8B16C5;
+    border-radius: 10px;
+}
+
+body input, body textarea, body select,
+body input::placeholder, body textarea::placeholder, body select option{
+    font-size: 20px;
+    font-weight: 500;
+    padding-block: 0px;
+    padding-inline: 0px;
+    color: #14001E;
+    font-family: "Montserrat", sans-serif;
+}
+
+body input, body textarea, body select {
+    padding: 13px 20px;
+    border: 1px solid #8B16C5;
+    border-radius: 10px;
+    background: rgba(242, 217, 255, 0.6);
+    outline: none;
+    box-shadow: none;
+    width: 100%;
+    color: #14001E;
+    font-family: "Montserrat", sans-serif;
+
+}
+
+body select {
+    cursor: pointer;
+}
+
+.file-input {
+    background: transparent;
+    display: flex;
+    gap: 40px;
+    border: 0;
+    padding: 0;
+    border-radius: 0;
+}
+
+textarea {
+    resize: none;
+}
+
+body form button {
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.message {
+    color: #8B16C5;
+    font-size: 22px;
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid #8B16C5;
+    border-radius: 10px
+}
+
+@media screen and (min-width: 1024px) {
+    h1, .h1 {
+        font-size: 60px;
+    }
+
+    h2, .h2 {
+        font-size: 48px;
+    }
+
+    h3, .h3 {
+        font-size: 36px;
+    }
+}
+
+@media screen and (max-width: 1023.98px) {
+    h1, .h1 {
+        font-size: 44px;
+    }
+
+    h2, .h2 {
+        font-size: 40px;
+    }
+
+    h3, .h3 {
+        font-size: 28px;
+    }
+
+    .mobile-none {
+        display: none;
+    }
+}
+
+/* Standardization End */
+
+/* Header */
+
+.header__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header__buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header__logo {
+    display: flex;
+}
+
+
+@media screen and (max-width: 1023.98px) {
+    .header .header__button {
+        padding: 12px;
+        min-width: 120px;
+        font-size: 20px;
+    }
+
+    .header__buttons {
+        gap: 10px;
+    }
+
+    .header__logo img {
+        max-height: 30px;
+    }
+}
+
+/* Header End */
+
+
+/* First Screen */
+
+.first-screen {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+}
+
+.first-screen__heading {
+    max-width: 618px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.first-screen__text {
+    text-align: center;
+    font-weight: 500;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 920px;
+}
+
+.first-screen__button {
+    min-width: 280px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media screen and (min-width: 1024px) {
+    .first-screen {
+        padding: 65px 0px;
+    }
+
+    .first-screen__heading,
+    .first-screen__text{
+        margin-bottom: 30px;
+    }
+
+    .first-screen__text {
+        font-size: 24px;
+    }
+}
+
+@media screen and (max-width: 1023.98px) {
+    .first-screen {
+        padding: 30px 0px;
+    }
+
+    .first-screen__heading,
+    .first-screen__text{
+        margin-bottom: 20px;
+    }
+
+    .first-screen__text {
+        font-size: 20px;
+    }
+}
+
+/* First Screen End */
+
+
+
+/* Footer */
+
+.footer__text {
+    text-align: center;
+    font-weight: 500;
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid #8B16C5;
+}
+
+@media screen and (min-width: 1024px) {
+    .footer__text {
+        font-size: 22px;
+    }
+}
+
+@media screen and (max-width: 1023.98px) {
+    .footer__text {
+        font-size: 20px;
+    }
+}
+
+/* Footer End*/
+
+
+/* Login/Register Forms */
+
+.authorization-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 160px);
+    flex-direction:column;
+}
+
+.authorization-form__heading {
+    text-align: center;
+}
+
+.authorization-form__row {
+    display: flex;
+    flex-direction:column;
+    align-items: center;
+    justify-content: center;
+}
+
+.authorization-form__label {
+    margin-bottom: 15px;
+}
+
+.authorization-form .authorization-form__label:last-of-type {
+    margin-bottom: 0;
+}
+
+.authorization-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.authorization-form__button {
+    padding: 12px;
+    margin-top: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    outline: none;
+    border: 0;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.authorization-form__forgot {
+    margin-top: 10px;
+    display: block;
+}
+
+@media screen and (min-width: 1024px) {
+    .authorization-form {
+        padding: 65px 0px;
+    }
+
+    .authorization-form__heading {
+        margin-bottom: 30px;
+    }
+}
+
+@media screen and (max-width: 1023.98px) {
+    .authorization-form {
+        padding: 30px 0px;
+    }
+
+    .authorization-form__heading {
+        margin-bottom: 20px;
+    }
+}
+
+/* Login/Register Forms End */
+
+/* My Acc */
+
+.my-account__forms {
+    display: flex;
+    margin-bottom: 60px;
+}
+
+.my-account__form form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.my-account__search {
+    margin-bottom: 60px;
+}
+
+.my-account__search form{
+    display: flex;
+    gap: 20px;
+}
+
+.my-account__search-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.my-account__search form label {
+    flex-basis: 100%;
+}
+
+.my-account__search form input {
+    min-height: 63px;
+}
+
+.my-account__movies-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.my-account__movies-sorted {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.my-account__movies ul {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.my-account__movies li {
+    font-size: 22px;
+    font-weight: 500;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #8B16C5;
+}
+
+.my-account__movies li:last-of-type {
+    border-bottom: 0;
+}
+
+.my-account__movies li .movie-name {
+    display: flex;
+    gap: 8px;
+}
+
+.my-account__movies li .movie-name:before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8B16C5;
+    margin-top: 9px;
+}
+
+.actors {
+    flex-basis: 100%;
+    padding-left: 17px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.movie-row {
+    padding-left: 17px;
+}
+
+.actors p {
+    flex-grow: 1;
+    font-size: 18px;
+}
+
+.actors .std-button {
+    display: inline-flex;
+}
+
+.logout-button {
+    margin: 20px 0px;
+}
+
+@media screen and (min-width: 1024px) {
+    .my-account__forms {
+        gap: 60px;
+    }
+
+    .my-account__form {
+        flex-basis: calc((100% - 121px) / 2);
+    }
+
+    .my-account__heading {
+        margin: 30px 0px;
+    }
+
+    .my-account__label {
+        flex-basis: calc((100% - 20px) / 2);
+    }
+
+    .my-account__label-full {
+        flex-basis: 100%;
+    }
+
+    .my-account__form-heading {
+        margin-bottom: 30px;
+    }
+
+    .my-account__search-heading {
+        margin-bottom: 30px;
+    }
+
+    .my-account__movies-header {
+        margin-bottom: 30px;
+    }
+}
+
+@media screen and (max-width: 1023.98px) {
+    .my-account__forms {
+        flex-direction: column;
+    }
+
+    .my-account__forms .my-account__form:first-of-type {
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #8B16C5;
+    }
+
+    .my-account__forms svg {
+        display: none;
+    }
+
+    .my-account__heading {
+        margin: 20px 0px;
+    }
+
+    .my-account__form-heading {
+        margin-bottom: 20px;
+    }
+
+    .my-account__form form {
+        flex-direction: column;
+    }
+
+    .my-account__search-heading {
+        margin-bottom: 20px;
+    }
+
+    .my-account__movies-header {
+        margin-bottom: 20px;
+    }
+}
+
+@media screen and (max-width: 1023.98px) {
+    .my-account__search form {
+        flex-direction: column;
+    }
+
+    .my-account__search form .std-button {
+        flex-basis: calc((100% - 20px) / 2);
+        min-width: calc(50% - 10px);
+    }
+
+    .actors {
+        flex-direction: column;
+        align-items: unset;
+    }
+
+    .actors .std-button {
+        min-width: 100%;
+    }
+
+    .my-account__movies-header {
+        flex-direction: column;
+        align-items: unset;
+
+    }
+
+    .my-account__movies-sorted {
+        width: 100%;
+    }
+
+    .my-account__movies-header form {
+        min-width: calc(50% - 10px);
+    }
+
+    .my-account__movies-header .std-button {
+        min-width: 100%;
+    }
+}
+/* My Acc End */
+
+
+/* thank you */
+
+.thank-you {
+    min-height: calc(100vh - 160px);
+}
+
+.thank-you .std-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+@media screen and (min-width: 1024px) {
+    .thank-you {
+        padding: 65px 0px;
+    }
+}
+
+@media screen and (max-width: 1023.98px) {
+    .thank-you {
+        padding: 30px 0px;
+    }
+}

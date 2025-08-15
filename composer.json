@@ -1,0 +1,20 @@
+{
+    "name": "vladyslav10111/film-keeper",
+    "description": "A PHP web application for storing and managing a movie collection, with search, import, and MySQL database support.",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "FilmKeeper\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "y"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "vlucas/phpdotenv": "^5.6"
+    }
+}
