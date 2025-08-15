@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <input type="password" name="password" required placeholder="Password" autocomplete="off"/>
                 </label>
 
-                <button class="std-button authorization-form__button" type="submit">Login</button>
+                <button class="std-button authorization-form__button" type="submit">Registration</button>
             </form>
 
             <a class="authorization-form__forgot" href="login.php">Authorization</a>

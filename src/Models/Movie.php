@@ -19,7 +19,7 @@ class Movie
             $this->db->beginTransaction();
 
             $stmt = $this->db->prepare("
-            INSERT INTO movies (title, year, format, user_id)
+            INSERT INTO movies (title, year, format, user_id) 
             VALUES (:title, :year, :format, :user_id)
         ");
             $stmt->execute([
@@ -29,32 +29,22 @@ class Movie
                 ':user_id' => $userId
             ]);
 
-            $movieId = (int)$this->db->lastInsertId();
+            $movieId = $this->db->lastInsertId();
 
-            if (!empty($actors)) {
-                $actorStmt = $this->db->prepare("
-                INSERT INTO actors (movie_id, name) 
-                VALUES (:movie_id, :name)
+            foreach ($actors as $actor) {
+                $stmtActor = $this->db->prepare("
+                INSERT INTO actors (name, movie_id) VALUES (:name, :movie_id)
             ");
-                foreach ($actors as $actor) {
-                    $actor = trim($actor);
-                    if ($actor !== '') {
-                        $actorStmt->execute([
-                            ':movie_id' => $movieId,
-                            ':name' => $actor
-                        ]);
-                    }
-                }
+                $stmtActor->execute([
+                    ':name' => $actor,
+                    ':movie_id' => $movieId
+                ]);
             }
 
             $this->db->commit();
             return 'success';
-
-        } catch (\PDOException $e) {
+        } catch (\Exception $e) {
             $this->db->rollBack();
-            if ($e->getCode() === '23000') {
-                return 'exists';
-            }
             return 'error';
         }
     }

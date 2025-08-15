@@ -25,7 +25,7 @@
                     </label>
 
                     <label class="my-account__label">
-                        <input type="number" name="year" min="1" required placeholder="Release" autocomplete="off">
+                        <input type="number" name="year" min="1850" max="2025" required placeholder="Release" autocomplete="off">
                     </label>
 
                     <label class="my-account__label my-account__label-full">

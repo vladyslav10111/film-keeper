@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Хост: localhost
--- Час створення: Сер 14 2025 р., 13:21
+-- Час створення: Сер 15 2025 р., 20:25
 -- Версія сервера: 8.0.43
 -- Версія PHP: 8.3.10
 
@@ -33,13 +33,6 @@ CREATE TABLE `actors` (
   `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Дамп даних таблиці `actors`
---
-
-INSERT INTO `actors` (`id`, `movie_id`, `name`) VALUES
-(496, 202, 'ss');
-
 -- --------------------------------------------------------
 
 --
@@ -53,13 +46,6 @@ CREATE TABLE `movies` (
   `year` year NOT NULL,
   `format` enum('VHS','DVD','Blu-ray') COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Дамп даних таблиці `movies`
---
-
-INSERT INTO `movies` (`id`, `user_id`, `title`, `year`, `format`) VALUES
-(202, 8, 'Test', '2022', 'VHS');
 
 -- --------------------------------------------------------
 
@@ -89,8 +75,7 @@ ALTER TABLE `actors`
 -- Індекси таблиці `movies`
 --
 ALTER TABLE `movies`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `unique_user_movie` (`user_id`,`title`);
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Індекси таблиці `users`
@@ -108,19 +93,19 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT для таблиці `actors`
 --
 ALTER TABLE `actors`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=497;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=946;
 
 --
 -- AUTO_INCREMENT для таблиці `movies`
 --
 ALTER TABLE `movies`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=227;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=334;
 
 --
 -- AUTO_INCREMENT для таблиці `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- Обмеження зовнішнього ключа збережених таблиць

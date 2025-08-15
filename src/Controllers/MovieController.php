@@ -33,9 +33,11 @@ class MovieController
     private function handleMessages(): void
     {
         if (isset($_GET['added'])) {
-            if ($_GET['added'] == '1') $this->message = 'Movie successfully added!';
-            elseif ($_GET['added'] == '2') $this->message = 'A movie with that title already exists!';
-            else $this->message = 'An error occurred while adding the movie.';
+            if ($_GET['added'] == '1') {
+                $this->message = 'Movie successfully added!';
+            } else {
+                $this->message = 'An error occurred while adding the movie.';
+            }
         }
 
         if (isset($_GET['deleted'])) {
@@ -44,6 +46,16 @@ class MovieController
 
         if (isset($_GET['imported'])) {
             $this->message = $_GET['imported'] == '1' ? 'Movies successfully imported!' : 'Error importing movies.';
+        }
+
+        if (isset($_GET['imported'])) {
+            if ($_GET['imported'] == '1') {
+                $this->message = 'Movies successfully imported!';
+            } elseif ($_GET['imported'] == '0') {
+                $this->message = 'The file is empty!';
+            } else {
+                $this->message = 'Error importing movies.';
+            }
         }
     }
 
@@ -80,18 +92,46 @@ class MovieController
 
     private function addMovie(): void
     {
-        $title = trim($_POST['title'] ?? '');
-        $year = (int)($_POST['year'] ?? 0);
-        $format = $_POST['format'] ?? '';
-        $actorsInput = trim($_POST['actors'] ?? '');
-        $actors = array_filter(array_map('trim', explode(',', $actorsInput)));
+        $uTrim = static function ($value): string {
+            $value = ($value ?? '');
+            return preg_replace('/^\s+|\s+$/u', '', $value);
+        };
+
+        $title       = $uTrim($_POST['title']  ?? '');
+        $year        = (int)($_POST['year']    ?? 0);
+        $format      = $uTrim($_POST['format'] ?? '');
+        $actorsInput = $uTrim($_POST['actors'] ?? '');
+
+        if ($title === '' || $actorsInput === '') {
+            header('Location: profile.php?added=0');
+            exit;
+        }
+
+        $actorParts = preg_split('/\s*,\s*/u', $actorsInput, -1, PREG_SPLIT_NO_EMPTY);
+
+        $actors = [];
+        foreach ($actorParts as $actor) {
+            $actor = $uTrim($actor);
+
+            if (!preg_match('/^[\p{L}\s\-\.,]+$/u', $actor)) {
+                header('Location: profile.php?added=0'); // некоректний формат
+                exit;
+            }
+
+            if ($actor !== '') {
+                $actors[] = $actor;
+            }
+        }
+
+        if (count($actors) === 0) {
+            header('Location: profile.php?added=0');
+            exit;
+        }
 
         $result = $this->movieModel->create($title, $year, $format, $actors, $this->userId);
 
         if ($result === 'success') {
             header('Location: profile.php?added=1');
-        } elseif ($result === 'exists') {
-            header('Location: profile.php?added=2');
         } else {
             header('Location: profile.php?added=0');
         }
@@ -115,11 +155,18 @@ class MovieController
         $fileTmpPath = $_FILES['movies_file']['tmp_name'];
 
         if (!file_exists($fileTmpPath)) {
-            die("File not found.");
+            header('Location: profile.php?imported=0');
+            exit;
         }
 
-        $content = file_get_contents($fileTmpPath);
-        $moviesBlocks = preg_split("/\R{2,}/", trim($content));
+        $content = trim(file_get_contents($fileTmpPath));
+
+        if ($content === '') {
+            header('Location: profile.php?imported=0');
+            exit;
+        }
+
+        $moviesBlocks = preg_split("/\R{2,}/", $content);
 
         foreach ($moviesBlocks as $movieBlock) {
             $lines = explode("\n", trim($movieBlock));
@@ -139,20 +186,32 @@ class MovieController
                 } elseif (stripos($line, 'Format:') === 0) {
                     $movieData['format'] = trim(substr($line, 7));
                 } elseif (stripos($line, 'Stars:') === 0) {
-                    $movieData['actors'] = array_filter(array_map('trim', explode(',', substr($line, 6))));
+                    $actorsRaw = array_filter(array_map('trim', explode(',', substr($line, 6))));
+                    $validActors = [];
+                    foreach ($actorsRaw as $actor) {
+                        if ($actor === '') continue; // пропускаємо пусті
+                        if (!preg_match('/^[\p{L}\s\-\.,]+$/u', $actor)) {
+                            continue 2; // пропускаємо весь блок, якщо актор некоректний
+                        }
+                        $validActors[] = $actor;
+                    }
+                    $movieData['actors'] = $validActors;
                 }
             }
 
-            if (!empty($movieData['title']) && !empty($movieData['year']) && !empty($movieData['format'])) {
-                $this->movieModel->createFromFile(
-                    $movieData['title'],
-                    $movieData['year'],
-                    $movieData['format'],
-                    $movieData['actors'],
-                    $this->userId
-                );
+            if (trim($movieData['title']) === '' || $movieData['year'] === 0 || trim($movieData['format']) === '' || count($movieData['actors']) === 0) {
+                continue;
             }
+
+            $this->movieModel->createFromFile(
+                $movieData['title'],
+                $movieData['year'],
+                $movieData['format'],
+                $movieData['actors'],
+                $this->userId
+            );
         }
+
         header('Location: profile.php?imported=1');
         exit;
     }
